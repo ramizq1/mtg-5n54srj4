@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting transcript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div>
+    <div class="eyebrow" id="eyebrow">Meeting transcript</div>
+    <h1 id="title">Community Meeting</h1>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" id="dl-txt" title="Download transcript as text">⭳ Transcript</button>
+    <button class="btn" id="dl-srt" title="Download subtitles (SRT)">⭳ SRT</button>
+    <button class="btn icon" id="theme" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<div class="player-wrap">
+  <div class="player">
+    <div class="wave-area" id="wave-area">
+      <canvas id="wave"></canvas>
+      <canvas id="lanes"></canvas>
+      <div class="chapter-ticks" id="ticks"></div>
+      <div class="wave-tip" id="wave-tip"></div>
+    </div>
+    <div class="controls">
+      <button class="ctrl" id="back" title="Back 10s (J)"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16" font-size="7" text-anchor="middle" font-family="sans-serif" font-weight="700">10</text></svg></button>
+      <button class="ctrl play" id="play" title="Play/Pause (Space)"><svg viewBox="0 0 24 24" id="play-icon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="ctrl" id="fwd" title="Forward 10s (L)"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16" font-size="7" text-anchor="middle" font-family="sans-serif" font-weight="700">10</text></svg></button>
+      <div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+      <div class="now-speaking" id="now-speaking"></div>
+      <div class="spacer"></div>
+      <div class="now-chapter" id="now-chapter"></div>
+      <select class="speed" id="speed" title="Playback speed">
+        <option value="0.75">0.75×</option><option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+      </select>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume">
+    </div>
+  </div>
+</div>
+
+<main class="layout">
+  <aside class="panel sidebar">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="chapters">Chapters</button>
+      <button class="tab" data-tab="actions">Decisions</button>
+      <button class="tab" data-tab="speakers">Speakers</button>
+    </nav>
+    <div class="tab-body" id="tab-body"></div>
+  </aside>
+
+  <section class="panel transcript-panel">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+        <input id="q" type="search" placeholder="Search the transcript…  ( / )" autocomplete="off">
+      </div>
+      <div class="search-nav" id="search-nav" hidden>
+        <span id="hits"></span>
+        <button id="prev-hit" title="Previous">↑</button><button id="next-hit" title="Next">↓</button>
+      </div>
+      <div class="seg-ctl" id="lang-mode" title="How to show Urdu passages">
+        <button data-mode="both" class="on">Urdu + English</button>
+        <button data-mode="original">Urdu only</button>
+        <button data-mode="english">English only</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="follow" checked> Follow audio</label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="transcript mode-both" id="transcript"></div>
+    <div class="kbd-hint">
+      <kbd>Space</kbd> play/pause · <kbd>J</kbd>/<kbd>L</kbd> ±10s · <kbd>←</kbd>/<kbd>→</kbd> ±5s · <kbd>/</kbd> search · click any word to jump
+    </div>
+  </section>
+</main>
+
+<button class="follow-btn" id="follow-btn">↓ Back to current</button>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script src="data.js" onerror="void 0"></script>
+<script src="gate.js"></script>
+</body>
+</html>
